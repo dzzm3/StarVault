@@ -9,6 +9,10 @@
       <p>Vue 3 + Vite + TypeScript + ECharts 数据可视化大屏实战</p>
     </div>
     <time class="screen-header__time">{{ currentTime }}</time>
+
+    <!-- 国风装饰横线 -->
+    <span class="screen-header__deco screen-header__deco--left"></span>
+    <span class="screen-header__deco screen-header__deco--right"></span>
   </header>
 </template>
 
@@ -34,26 +38,77 @@ onBeforeUnmount(() => window.clearInterval(timer))
   height: 82px;
   padding: 0 32px;
   background:
-    linear-gradient(90deg, transparent 0%, rgb(69 217 255 / 8%) 50%, transparent 100%),
-    linear-gradient(180deg, rgb(13 55 91 / 80%) 0%, rgb(5 22 44 / 40%) 100%);
-  border-bottom: 1px solid rgb(69 217 255 / 25%);
-  box-shadow: 0 4px 30px rgb(47 117 255 / 15%);
+    linear-gradient(90deg, transparent 0%, rgb(94 200 242 / 5%) 50%, transparent 100%),
+    linear-gradient(180deg, rgb(14 42 72 / 85%) 0%, rgb(6 22 44 / 50%) 100%);
+  border-bottom: 1px solid rgb(94 200 242 / 22%);
+  box-shadow: 0 4px 30px rgb(56 148 232 / 12%);
 }
 
-/* 顶部光条 */
-.screen-header::before,
-.screen-header::after {
+/* ===== 国风装饰横线 ===== */
+.screen-header__deco {
   position: absolute;
   top: 50%;
-  width: 30%;
   height: 1px;
-  content: '';
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(69 217 255 / 50%), transparent);
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgb(94 200 242 / 35%) 20%,
+    rgb(232 184 75 / 30%) 60%,
+    transparent 100%
+  );
 }
 
-.screen-header::before { left: 32px; }
-.screen-header::after { right: 32px; }
+.screen-header__deco--left {
+  left: 32px;
+  width: 28%;
+}
+
+.screen-header__deco--right {
+  right: 32px;
+  width: 28%;
+  background: linear-gradient(270deg,
+    transparent 0%,
+    rgb(94 200 242 / 35%) 20%,
+    rgb(232 184 75 / 30%) 60%,
+    transparent 100%
+  );
+}
+
+/* ===== 装饰端点 ===== */
+.screen-header__deco::before,
+.screen-header__deco::after {
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  content: '';
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.screen-header__deco--left::before {
+  left: -1px;
+  background: rgb(94 200 242 / 55%);
+  box-shadow: 0 0 6px rgb(94 200 242 / 50%);
+}
+
+.screen-header__deco--left::after {
+  right: -1px;
+  background: rgb(232 184 75 / 45%);
+  box-shadow: 0 0 6px rgb(232 184 75 / 40%);
+}
+
+.screen-header__deco--right::before {
+  left: -1px;
+  background: rgb(232 184 75 / 45%);
+  box-shadow: 0 0 6px rgb(232 184 75 / 40%);
+}
+
+.screen-header__deco--right::after {
+  right: -1px;
+  background: rgb(94 200 242 / 55%);
+  box-shadow: 0 0 6px rgb(94 200 242 / 50%);
+}
 
 .screen-header__center {
   text-align: center;
@@ -64,22 +119,24 @@ onBeforeUnmount(() => window.clearInterval(timer))
   font-size: clamp(32px, 3.2vw, 56px);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: 2px;
-  color: #ffffff;
-  text-shadow:
-    0 0 20px rgb(69 217 255 / 45%),
-    0 0 40px rgb(47 117 255 / 30%),
-    0 0 80px rgb(69 217 255 / 15%);
-  background: linear-gradient(180deg, #ffffff 30%, #a8e6ff 100%);
+  letter-spacing: 3px;
+  background: linear-gradient(180deg,
+    #ffffff 20%,
+    #d8ecff 45%,
+    #e8b84b 65%,
+    #f4d68c 85%
+  );
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 18px rgb(94 200 242 / 25%));
 }
 
 .screen-header p {
   margin: 8px 0 0;
-  font-size: 15px;
-  letter-spacing: 1px;
+  font-size: 14px;
+  letter-spacing: 2px;
   color: var(--muted);
 }
 
@@ -87,7 +144,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   display: inline-flex;
   gap: 10px;
   align-items: center;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -95,8 +152,8 @@ onBeforeUnmount(() => window.clearInterval(timer))
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 10px var(--green), 0 0 20px var(--green);
+  background: var(--jade);
+  box-shadow: 0 0 10px var(--jade), 0 0 20px var(--jade);
   animation: pulse-glow 2s ease-in-out infinite;
 }
 
@@ -107,7 +164,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   font-variant-numeric: tabular-nums;
   color: var(--gold);
   white-space: nowrap;
-  text-shadow: 0 0 10px rgb(244 201 107 / 30%);
+  text-shadow: 0 0 10px rgb(232 184 75 / 30%);
 }
 
 @keyframes pulse-glow {

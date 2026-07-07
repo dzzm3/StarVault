@@ -1,24 +1,41 @@
+/* ===== 如意国风科技蓝 · 色彩体系 ===== */
 :root {
   color: #eaf9ff;
-  background: #030b18;
+  background: #051020;
   font-family: Inter, 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif;
   font-size: 15px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --bg: #030b18;
-  --panel: rgb(5 22 44 / 82%);
-  --panel-strong: rgb(9 44 74 / 88%);
-  --border: rgb(102 217 255 / 28%);
-  --cyan: #45d9ff;
-  --blue: #2f75ff;
+
+  /* 墨蓝基底 */
+  --bg-deep: #051020;
+  --bg-ink: #071830;
+  --panel: rgb(8 28 52 / 82%);
+  --panel-strong: rgb(12 42 72 / 90%);
+
+  /* 青蓝色系 · 湖面光 */
+  --cyan: #5ec8f2;
+  --blue: #3894e8;
+  --ice: #a8e0ff;
+
+  /* 玉青 · 翠 */
+  --jade: #5ed4b4;
   --green: #56f0c0;
-  --yellow: #f4c96b;
-  --red: #ff6b7a;
-  --jade: #78ead6;
-  --gold: #f4c96b;
+
+  /* 鎏金 · 点缀 */
+  --gold: #e8b84b;
+  --gold-light: #f4d68c;
+
+  /* 警示 */
+  --red: #ff7a85;
+
+  /* 文字 */
   --text: #eaf9ff;
-  --muted: #91b3ca;
+  --muted: #8ab4cc;
+
+  /* 边框 */
+  --border: rgb(94 200 242 / 24%);
 }
 
 * {
@@ -34,15 +51,21 @@ body,
   overflow: hidden;
 }
 
+/* ===== 国风深空背景 ===== */
 body {
   min-width: 320px;
   background:
-    linear-gradient(145deg, rgb(6 20 45 / 94%) 0%, rgb(3 11 24 / 98%) 48%, #061323 100%),
-    radial-gradient(circle at 17% 14%, rgb(69 217 255 / 20%), transparent 26%),
-    radial-gradient(circle at 78% 20%, rgb(86 240 192 / 12%), transparent 24%),
-    radial-gradient(circle at 50% 80%, rgb(47 117 255 / 8%), transparent 35%);
+    /* 墨蓝渐变基底 */
+    linear-gradient(170deg, #051020 0%, #0a1d3a 35%, #071830 60%, #030d1e 100%),
+    /* 左上湖光 */
+    radial-gradient(ellipse at 18% 12%, rgb(94 200 242 / 14%), transparent 28%),
+    /* 右下鎏金微光 */
+    radial-gradient(ellipse at 78% 85%, rgb(232 184 75 / 6%), transparent 32%),
+    /* 右上玉青辉 */
+    radial-gradient(circle at 82% 18%, rgb(94 212 180 / 8%), transparent 22%);
 }
 
+/* ===== 国风背景装饰 ===== */
 body::before {
   position: fixed;
   inset: 0;
@@ -50,18 +73,45 @@ body::before {
   content: '';
   z-index: 0;
   background:
-    linear-gradient(rgb(69 217 255 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(69 217 255 / 5%) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 118%, rgb(244 201 107 / 16%) 0 12%, transparent 42%),
-    radial-gradient(circle at 20% 50%, rgb(69 217 255 / 6%), transparent 30%),
-    radial-gradient(circle at 80% 50%, rgb(86 240 192 / 5%), transparent 28%);
+    /* 稀疏网格 · 窗棂感 */
+    linear-gradient(rgb(94 200 242 / 3.5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(94 200 242 / 3.5%) 1px, transparent 1px),
+    /* 底部淡山峦 */
+    radial-gradient(ellipse 120% 20% at 20% 106%, rgb(94 200 242 / 5%), transparent 60%),
+    radial-gradient(ellipse 100% 16% at 65% 104%, rgb(232 184 75 / 4%), transparent 55%),
+    radial-gradient(ellipse 80% 14% at 45% 108%, rgb(56 148 232 / 4%), transparent 50%),
+    /* 云纹光晕 */
+    radial-gradient(ellipse 60% 6% at 50% 96%, rgb(168 224 255 / 8%), transparent 34%);
   background-size:
-    34px 34px,
-    34px 34px,
+    40px 40px,
+    40px 40px,
+    100% 100%,
     100% 100%,
     100% 100%,
     100% 100%;
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 80%), rgb(0 0 0 / 30%));
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 75%), rgb(0 0 0 / 40%), rgb(0 0 0 / 20%));
+}
+
+/* ===== 远山剪影（底部） ===== */
+body::after {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: 28%;
+  pointer-events: none;
+  content: '';
+  background:
+    /* 远山层1 */
+    linear-gradient(175deg, transparent 8%, rgb(4 16 36 / 0%) 20%, rgb(4 16 36 / 70%) 42%, rgb(4 16 36 / 85%) 52%, transparent 58%) 0 60% / 70% 100% no-repeat,
+    /* 远山层2 */
+    linear-gradient(185deg, transparent 5%, rgb(6 20 40 / 0%) 18%, rgb(6 20 40 / 60%) 38%, rgb(6 20 40 / 78%) 48%, transparent 54%) 25% 55% / 80% 100% no-repeat,
+    /* 远山层3 */
+    linear-gradient(178deg, transparent 12%, rgb(8 24 44 / 0%) 25%, rgb(8 24 44 / 50%) 44%, rgb(8 24 44 / 68%) 50%, transparent 56%) 50% 65% / 90% 100% no-repeat,
+    /* 山间薄雾 */
+    radial-gradient(ellipse 70% 30% at 50% 70%, rgb(94 200 242 / 4%), transparent 60%) 0 80% / 100% 100% no-repeat;
+  mask-image: linear-gradient(to top, rgb(0 0 0 / 70%), rgb(0 0 0 / 0%));
 }
 
 button,
@@ -75,24 +125,29 @@ input {
   min-height: 0;
 }
 
-/* ===== 动画关键帧 ===== */
+/* ===== 动画 ===== */
 @keyframes pulse-glow {
   0%, 100% { opacity: 0.6; }
   50% { opacity: 1; }
 }
 
-@keyframes scan-line {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(400%); }
+@keyframes float-cloud {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(60px); }
 }
 
-@keyframes border-flow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+@keyframes water-ripple {
+  0% { opacity: 0.3; transform: scale(0.92); }
+  50% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0.3; transform: scale(0.92); }
 }
 
-/* ===== 滚动文字 ===== */
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
+}
+
+@keyframes gold-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }

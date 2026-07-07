@@ -1,6 +1,7 @@
 <template>
   <article class="metric-card" :class="`metric-card--${metric.status}`">
     <div class="metric-card__bg"></div>
+    <!-- 鎏金方胜角标 -->
     <span class="metric-card__seal"></span>
     <div class="metric-card__label">{{ metric.label }}</div>
     <div class="metric-card__value">
@@ -41,38 +42,37 @@ const displayValue = computed(() =>
   padding: 16px 20px;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgb(69 217 255 / 8%), transparent 45%),
-    linear-gradient(225deg, rgb(244 201 107 / 3%), transparent 40%),
-    rgb(6 25 48 / 85%);
-  border: 1px solid rgb(102 217 255 / 22%);
-  border-radius: 8px;
+    linear-gradient(155deg, rgb(94 200 242 / 5%), transparent 40%),
+    linear-gradient(210deg, rgb(232 184 75 / 3%), transparent 35%),
+    rgb(7 26 50 / 88%);
+  border: 1px solid rgb(94 200 242 / 18%);
   box-shadow:
-    inset 0 0 30px rgb(47 117 255 / 8%),
-    0 0 20px rgb(69 217 255 / 4%);
+    inset 0 0 30px rgb(56 148 232 / 5%),
+    0 0 20px rgb(94 200 242 / 3%);
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 .metric-card:hover {
-  border-color: rgb(69 217 255 / 45%);
+  border-color: rgb(94 200 242 / 40%);
   box-shadow:
-    inset 0 0 40px rgb(47 117 255 / 14%),
-    0 0 30px rgb(69 217 255 / 10%);
+    inset 0 0 50px rgb(56 148 232 / 12%),
+    0 0 30px rgb(94 200 242 / 10%);
 }
 
-/* 背光装饰 */
+/* 背光 */
 .metric-card__bg {
   position: absolute;
-  top: -30%;
-  right: -20%;
-  width: 120px;
-  height: 120px;
+  top: -25%;
+  right: -15%;
+  width: 110px;
+  height: 110px;
   pointer-events: none;
   border-radius: 50%;
-  opacity: 0.08;
+  opacity: 0.06;
   background: radial-gradient(circle, var(--cyan), transparent 70%);
 }
 
-/* 右上角菱形标记 */
+/* 鎏金方胜角标 */
 .metric-card__seal {
   position: absolute;
   top: 14px;
@@ -80,7 +80,7 @@ const displayValue = computed(() =>
   width: 10px;
   height: 10px;
   border: 1.5px solid var(--gold);
-  box-shadow: 0 0 14px rgb(244 201 107 / 55%);
+  box-shadow: 0 0 14px rgb(232 184 75 / 50%);
   transform: rotate(45deg);
 }
 
@@ -89,7 +89,7 @@ const displayValue = computed(() =>
   z-index: 1;
   overflow: hidden;
   font-size: 14px;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -110,9 +110,9 @@ const displayValue = computed(() =>
   font-weight: 800;
   font-family: Inter, 'DIN', 'Arial', sans-serif;
   line-height: 1;
-  color: #f2fbff;
+  color: #f0f8ff;
   text-overflow: ellipsis;
-  text-shadow: 0 0 20px rgb(69 217 255 / 32%);
+  text-shadow: 0 0 18px rgb(94 200 242 / 28%);
   white-space: nowrap;
 }
 
@@ -141,24 +141,19 @@ const displayValue = computed(() =>
   border-left: 5px solid transparent;
 }
 
-.metric-card__arrow.up {
-  border-bottom: 6px solid currentColor;
-}
+.metric-card__arrow.up { border-bottom: 6px solid currentColor; }
+.metric-card__arrow.down { border-top: 6px solid currentColor; }
 
-.metric-card__arrow.down {
-  border-top: 6px solid currentColor;
-}
+/* ===== 状态着色 ===== */
+.metric-card--good { border-color: rgb(94 212 180 / 22%); }
+.metric-card--good .metric-card__trend { color: var(--jade); }
+.metric-card--good .metric-card__bg { background: radial-gradient(circle, var(--jade), transparent 70%); }
 
-/* ----- 状态着色 ----- */
-.metric-card--good { border-color: rgb(86 240 192 / 25%); }
-.metric-card--good .metric-card__trend { color: var(--green); }
-.metric-card--good .metric-card__bg { background: radial-gradient(circle, var(--green), transparent 70%); }
+.metric-card--warning { border-color: rgb(232 184 75 / 26%); }
+.metric-card--warning .metric-card__trend { color: var(--gold); }
+.metric-card--warning .metric-card__bg { background: radial-gradient(circle, var(--gold), transparent 70%); }
 
-.metric-card--warning { border-color: rgb(244 201 107 / 30%); }
-.metric-card--warning .metric-card__trend { color: var(--yellow); }
-.metric-card--warning .metric-card__bg { background: radial-gradient(circle, var(--yellow), transparent 70%); }
-
-.metric-card--danger { border-color: rgb(255 107 122 / 30%); }
+.metric-card--danger { border-color: rgb(255 122 133 / 26%); }
 .metric-card--danger .metric-card__trend { color: var(--red); }
 .metric-card--danger .metric-card__bg { background: radial-gradient(circle, var(--red), transparent 70%); }
 </style>

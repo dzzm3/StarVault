@@ -1,5 +1,11 @@
 <template>
   <section class="base-panel" :aria-label="title">
+    <!-- 窗棂四角 -->
+    <span class="base-panel__corner base-panel__corner--tl"></span>
+    <span class="base-panel__corner base-panel__corner--tr"></span>
+    <span class="base-panel__corner base-panel__corner--bl"></span>
+    <span class="base-panel__corner base-panel__corner--br"></span>
+
     <header class="base-panel__header">
       <span class="base-panel__mark"></span>
       <h2>{{ title }}</h2>
@@ -24,75 +30,99 @@ defineProps<{
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 14px 16px;
+  padding: 16px 18px;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgb(69 217 255 / 8%), transparent 38%),
-    linear-gradient(225deg, rgb(244 201 107 / 4%), transparent 36%),
-    linear-gradient(180deg, rgb(47 117 255 / 4%), transparent 50%),
+    linear-gradient(160deg, rgb(94 200 242 / 5%), transparent 30%),
+    linear-gradient(200deg, rgb(232 184 75 / 3%), transparent 35%),
+    linear-gradient(180deg, rgb(56 148 232 / 3%), transparent 50%),
     var(--panel);
   border: 1px solid var(--border);
-  border-radius: 6px;
   box-shadow:
-    inset 0 0 40px rgb(47 117 255 / 6%),
-    0 0 30px rgb(69 217 255 / 5%),
-    0 0 60px rgb(47 117 255 / 3%);
+    inset 0 0 50px rgb(56 148 232 / 5%),
+    0 0 30px rgb(94 200 242 / 4%),
+    0 0 60px rgb(56 148 232 / 2%);
 }
 
-/* 四角装饰 */
-.base-panel::before,
-.base-panel::after {
+/* ===== 窗棂式四角装饰 ===== */
+.base-panel__corner {
   position: absolute;
   z-index: 0;
-  width: 20px;
-  height: 20px;
-  content: '';
+  width: 26px;
+  height: 26px;
   pointer-events: none;
-  border-color: rgb(69 217 255 / 60%);
 }
 
-.base-panel::before {
+/* 左上·青蓝 */
+.base-panel__corner--tl {
+  top: 1px;
+  left: 1px;
+  border-top: 2px solid rgb(94 200 242 / 55%);
+  border-left: 2px solid rgb(94 200 242 / 55%);
+}
+
+/* 右上·鎏金 */
+.base-panel__corner--tr {
+  top: 1px;
+  right: 1px;
+  border-top: 2px solid rgb(232 184 75 / 40%);
+  border-right: 2px solid rgb(232 184 75 / 40%);
+}
+
+/* 左下·玉青 */
+.base-panel__corner--bl {
+  bottom: 1px;
+  left: 1px;
+  border-bottom: 2px solid rgb(94 212 180 / 40%);
+  border-left: 2px solid rgb(94 212 180 / 40%);
+}
+
+/* 右下·青蓝 */
+.base-panel__corner--br {
+  right: 1px;
+  bottom: 1px;
+  border-right: 2px solid rgb(94 200 242 / 45%);
+  border-bottom: 2px solid rgb(94 200 242 / 45%);
+}
+
+/* 内角小方点 */
+.base-panel__corner::after {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  content: '';
+  border-radius: 1px;
+}
+
+.base-panel__corner--tl::after {
   top: 0;
   left: 0;
-  border-top: 2px solid;
-  border-left: 2px solid;
+  background: rgb(94 200 242 / 70%);
+  box-shadow: 0 0 8px rgb(94 200 242 / 60%);
 }
 
-.base-panel::after {
-  right: 0;
-  bottom: 0;
-  border-right: 2px solid;
-  border-bottom: 2px solid;
-}
-
-/* 右上角小标记 */
-.base-panel__body::before {
-  position: absolute;
+.base-panel__corner--tr::after {
   top: 0;
   right: 0;
-  z-index: 0;
-  width: 12px;
-  height: 12px;
-  content: '';
-  pointer-events: none;
-  border-top: 1.5px solid rgb(69 217 255 / 35%);
-  border-right: 1.5px solid rgb(69 217 255 / 35%);
+  background: rgb(232 184 75 / 60%);
+  box-shadow: 0 0 8px rgb(232 184 75 / 50%);
 }
 
-/* 左下角小标记 */
-.base-panel__body::after {
-  position: absolute;
+.base-panel__corner--bl::after {
   bottom: 0;
   left: 0;
-  z-index: 0;
-  width: 12px;
-  height: 12px;
-  content: '';
-  pointer-events: none;
-  border-bottom: 1.5px solid rgb(244 201 107 / 35%);
-  border-left: 1.5px solid rgb(244 201 107 / 35%);
+  background: rgb(94 212 180 / 55%);
+  box-shadow: 0 0 8px rgb(94 212 180 / 45%);
 }
 
+.base-panel__corner--br::after {
+  right: 0;
+  bottom: 0;
+  background: rgb(94 200 242 / 60%);
+  box-shadow: 0 0 8px rgb(94 200 242 / 50%);
+}
+
+/* ===== 标题栏 ===== */
 .base-panel__header {
   position: relative;
   z-index: 1;
@@ -100,26 +130,26 @@ defineProps<{
   gap: 10px;
   align-items: center;
   flex-shrink: 0;
-  height: 32px;
+  height: 34px;
   margin-bottom: 10px;
 }
 
-/* 标题左侧色块 */
+/* 标题左侧 · 鎏金竖线 */
 .base-panel__mark {
   flex-shrink: 0;
   width: 4px;
-  height: 18px;
-  background: linear-gradient(180deg, var(--cyan), var(--blue));
+  height: 20px;
+  background: linear-gradient(180deg, var(--gold), var(--cyan));
   border-radius: 2px;
-  box-shadow: 0 0 10px rgb(69 217 255 / 60%);
+  box-shadow: 0 0 10px rgb(232 184 75 / 50%);
 }
 
-/* 标题右侧装饰线 */
+/* 标题右侧 · 青蓝渐隐线 */
 .base-panel__line {
   flex: 1;
   height: 1px;
   min-width: 20px;
-  background: linear-gradient(90deg, rgb(69 217 255 / 40%), transparent);
+  background: linear-gradient(90deg, rgb(94 200 242 / 35%), transparent 80%);
 }
 
 .base-panel h2 {
@@ -128,11 +158,11 @@ defineProps<{
   overflow: hidden;
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   color: var(--text);
   text-overflow: ellipsis;
   white-space: nowrap;
-  text-shadow: 0 0 12px rgb(69 217 255 / 30%);
+  text-shadow: 0 0 10px rgb(94 200 242 / 25%);
 }
 
 .base-panel__body {
