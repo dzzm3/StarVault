@@ -36,9 +36,10 @@ body,
 body {
   min-width: 320px;
   background:
-    linear-gradient(145deg, rgb(6 20 45 / 92%) 0%, rgb(3 11 24 / 96%) 48%, #061323 100%),
-    radial-gradient(circle at 17% 14%, rgb(69 217 255 / 18%), transparent 26%),
-    radial-gradient(circle at 78% 20%, rgb(86 240 192 / 10%), transparent 24%);
+    linear-gradient(145deg, rgb(6 20 45 / 94%) 0%, rgb(3 11 24 / 98%) 48%, #061323 100%),
+    radial-gradient(circle at 17% 14%, rgb(69 217 255 / 20%), transparent 26%),
+    radial-gradient(circle at 78% 20%, rgb(86 240 192 / 12%), transparent 24%),
+    radial-gradient(circle at 50% 80%, rgb(47 117 255 / 8%), transparent 35%);
 }
 
 body::before {
@@ -46,15 +47,20 @@ body::before {
   inset: 0;
   pointer-events: none;
   content: '';
+  z-index: 0;
   background:
-    linear-gradient(rgb(69 217 255 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(69 217 255 / 4%) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 118%, rgb(244 201 107 / 14%) 0 12%, transparent 42%);
+    linear-gradient(rgb(69 217 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(69 217 255 / 5%) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 118%, rgb(244 201 107 / 16%) 0 12%, transparent 42%),
+    radial-gradient(circle at 20% 50%, rgb(69 217 255 / 6%), transparent 30%),
+    radial-gradient(circle at 80% 50%, rgb(86 240 192 / 5%), transparent 28%);
   background-size:
     34px 34px,
     34px 34px,
+    100% 100%,
+    100% 100%,
     100% 100%;
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 72%), rgb(0 0 0 / 26%));
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 80%), rgb(0 0 0 / 30%));
 }
 
 button,
@@ -66,4 +72,26 @@ input {
   width: 100%;
   height: 100%;
   min-height: 0;
+}
+
+/* ===== 动画关键帧 ===== */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+@keyframes border-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ===== 滚动文字 ===== */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }

@@ -8,16 +8,15 @@
 
 <style scoped>
 .big-screen-layout {
+  position: relative;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background:
-    linear-gradient(rgb(69 217 255 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(69 217 255 / 4%) 1px, transparent 1px);
-  background-size: 34px 34px;
 }
 
 .big-screen-layout__canvas {
+  position: relative;
+  z-index: 1;
   width: min(100vw, calc(100vh * 16 / 9));
   min-width: 1180px;
   height: min(100vh, calc(100vw * 9 / 16));

@@ -21,21 +21,52 @@ function renderChart() {
   if (!chart) return
 
   chart.setOption({
-    color: ['#49f2b8'],
+    color: ['#56f0c0'],
+    tooltip: {
+      borderColor: 'rgba(69, 217, 255, 0.4)',
+      backgroundColor: 'rgba(4, 17, 32, 0.94)',
+      textStyle: { color: '#eaf9ff', fontSize: 13 },
+    },
     radar: {
-      radius: '66%',
+      radius: '62%',
+      center: ['50%', '54%'],
       indicator: props.data.indicators,
-      axisName: { color: '#e8f7ff' },
-      splitLine: { lineStyle: { color: 'rgba(137, 167, 191, 0.22)' } },
-      splitArea: { areaStyle: { color: ['rgba(66, 216, 255, 0.05)'] } },
-      axisLine: { lineStyle: { color: 'rgba(137, 167, 191, 0.24)' } },
+      axisName: { color: '#cfe9f7', fontSize: 11, borderRadius: 3, padding: [2, 4] },
+      splitLine: {
+        lineStyle: { color: 'rgba(137, 167, 191, 0.2)', width: 1 },
+      },
+      splitArea: {
+        areaStyle: {
+          color: ['rgba(69, 217, 255, 0.04)', 'rgba(69, 217, 255, 0.02)'],
+        },
+      },
+      axisLine: {
+        lineStyle: { color: 'rgba(137, 167, 191, 0.22)', width: 1 },
+      },
     },
     series: [
       {
-        name: '教学能力模型',
+        name: '星穹能力模型',
         type: 'radar',
-        areaStyle: { opacity: 0.24 },
-        lineStyle: { width: 2 },
+        symbol: 'circle',
+        symbolSize: 5,
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 1, 1, [
+            { offset: 0, color: 'rgba(86, 240, 192, 0.4)' },
+            { offset: 1, color: 'rgba(69, 217, 255, 0.15)' },
+          ]),
+        },
+        lineStyle: {
+          width: 2,
+          color: '#56f0c0',
+          shadowBlur: 8,
+          shadowColor: 'rgba(86, 240, 192, 0.4)',
+        },
+        itemStyle: {
+          color: '#56f0c0',
+          shadowBlur: 6,
+          shadowColor: 'rgba(86, 240, 192, 0.5)',
+        },
         data: [{ value: props.data.values, name: '掌握度' }],
       },
     ],

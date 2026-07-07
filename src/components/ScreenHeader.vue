@@ -4,9 +4,9 @@
       <span class="screen-header__status"></span>
       <span>教学型开源项目</span>
     </div>
-    <div class="screen-header__title">
-      <h1>星穹视界 · 智能数据中心</h1>
-      <p>RuyiBigScreen · Vue 3 + TypeScript + ECharts 可视化实战</p>
+    <div class="screen-header__center">
+      <h1>星穹视界 · StarVault</h1>
+      <p>Vue 3 + Vite + TypeScript + ECharts 数据可视化大屏实战</p>
     </div>
     <time class="screen-header__time">{{ currentTime }}</time>
   </header>
@@ -29,91 +29,100 @@ onBeforeUnmount(() => window.clearInterval(timer))
 .screen-header {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr minmax(360px, 720px) 1fr;
-  gap: 20px;
+  grid-template-columns: 220px 1fr 200px;
   align-items: center;
-  height: 86px;
-  padding: 0 30px;
+  height: 82px;
+  padding: 0 32px;
   background:
-    linear-gradient(90deg, transparent, rgb(69 217 255 / 18%), transparent),
-    linear-gradient(180deg, rgb(13 55 91 / 74%), transparent);
-  border-bottom: 1px solid rgb(102 217 255 / 24%);
+    linear-gradient(90deg, transparent 0%, rgb(69 217 255 / 8%) 50%, transparent 100%),
+    linear-gradient(180deg, rgb(13 55 91 / 80%) 0%, rgb(5 22 44 / 40%) 100%);
+  border-bottom: 1px solid rgb(69 217 255 / 25%);
+  box-shadow: 0 4px 30px rgb(47 117 255 / 15%);
 }
 
+/* 顶部光条 */
 .screen-header::before,
 .screen-header::after {
   position: absolute;
   top: 50%;
-  width: 28%;
+  width: 30%;
   height: 1px;
   content: '';
-  background: linear-gradient(90deg, transparent, rgb(69 217 255 / 68%), transparent);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(69 217 255 / 50%), transparent);
 }
 
-.screen-header::before {
-  left: 30px;
-}
+.screen-header::before { left: 32px; }
+.screen-header::after { right: 32px; }
 
-.screen-header::after {
-  right: 30px;
-}
-
-.screen-header__title {
+.screen-header__center {
   text-align: center;
 }
 
 .screen-header h1 {
   margin: 0;
-  font-size: clamp(26px, 2.25vw, 42px);
-  line-height: 1.12;
-  letter-spacing: 0;
-  color: #f2fbff;
+  font-size: clamp(24px, 2.4vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  color: #ffffff;
   text-shadow:
-    0 0 18px rgb(69 217 255 / 36%),
-    0 0 34px rgb(47 117 255 / 24%);
+    0 0 20px rgb(69 217 255 / 45%),
+    0 0 40px rgb(47 117 255 / 30%),
+    0 0 80px rgb(69 217 255 / 15%);
+  background: linear-gradient(180deg, #ffffff 30%, #a8e6ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.screen-header p,
-.screen-header__side,
-.screen-header__time {
-  margin: 8px 0 0;
-  font-size: 14px;
+.screen-header p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  letter-spacing: 1px;
   color: var(--muted);
-}
-
-.screen-header__side,
-.screen-header__time {
-  margin: 0;
 }
 
 .screen-header__side {
   display: inline-flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .screen-header__status {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 14px var(--green);
+  box-shadow: 0 0 10px var(--green), 0 0 20px var(--green);
+  animation: pulse-glow 2s ease-in-out infinite;
 }
 
 .screen-header__time {
   justify-self: end;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--gold);
   white-space: nowrap;
+  text-shadow: 0 0 10px rgb(244 201 107 / 30%);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
 }
 
 @media (max-width: 900px) {
   .screen-header {
     grid-template-columns: 1fr;
     height: auto;
+    gap: 8px;
     padding: 16px;
     text-align: center;
   }
-
   .screen-header__side,
   .screen-header__time {
     justify-self: center;

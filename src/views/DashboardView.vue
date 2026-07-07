@@ -31,25 +31,40 @@
             <BasePanel title="城市访问排名">
               <BarRankingChart :data="dashboard.data.ranking" />
             </BasePanel>
-            <BasePanel title="能力雷达模型">
+            <BasePanel title="星穹能力模型">
               <RadarAbilityChart :data="dashboard.data.radar" />
             </BasePanel>
           </div>
         </div>
 
-        <BasePanel title="实时动态与告警" class="dashboard-view__activity">
-          <ul class="activity-list">
-            <li
-              v-for="activity in dashboard.data.activities"
-              :key="activity.id"
-              :class="`activity-list__item--${activity.level}`"
-            >
-              <span class="activity-list__time">{{ activity.time }}</span>
-              <span class="activity-list__dot"></span>
-              <span class="activity-list__message">{{ activity.message }}</span>
-            </li>
-          </ul>
-        </BasePanel>
+        <div class="dashboard-view__footer">
+          <BasePanel title="实时动态 · 告警中心" class="dashboard-view__activity">
+            <div class="activity-scroll">
+              <div class="activity-scroll__track">
+                <span
+                  v-for="activity in dashboard.data.activities"
+                  :key="activity.id"
+                  :class="`activity-tag activity-tag--${activity.level}`"
+                >
+                  <span class="activity-tag__dot"></span>
+                  <span class="activity-tag__time">{{ activity.time }}</span>
+                  <span class="activity-tag__message">{{ activity.message }}</span>
+                </span>
+                <!-- 复制一份实现无缝滚动 -->
+                <span
+                  v-for="activity in dashboard.data.activities"
+                  :key="`dup-${activity.id}`"
+                  :class="`activity-tag activity-tag--${activity.level}`"
+                  aria-hidden="true"
+                >
+                  <span class="activity-tag__dot"></span>
+                  <span class="activity-tag__time">{{ activity.time }}</span>
+                  <span class="activity-tag__message">{{ activity.message }}</span>
+                </span>
+              </div>
+            </div>
+          </BasePanel>
+        </div>
       </section>
 
       <section v-else class="dashboard-view__state">
@@ -83,7 +98,7 @@ onMounted(() => {
 <style scoped>
 .dashboard-view {
   display: grid;
-  grid-template-rows: 86px 1fr;
+  grid-template-rows: 82px 1fr;
   width: 100%;
   height: 100%;
   color: var(--text);
@@ -91,10 +106,10 @@ onMounted(() => {
 
 .dashboard-view__content {
   display: grid;
-  grid-template-rows: 112px 1fr 160px;
-  gap: 14px;
+  grid-template-rows: 112px 1fr 66px;
+  gap: 12px;
   min-height: 0;
-  padding: 14px 20px 20px;
+  padding: 12px 20px 14px;
 }
 
 .dashboard-view__metrics {
@@ -106,7 +121,7 @@ onMounted(() => {
 
 .dashboard-view__grid {
   display: grid;
-  grid-template-columns: 25% 1fr 25%;
+  grid-template-columns: 26% 1fr 26%;
   gap: 14px;
   min-height: 0;
 }
@@ -123,65 +138,83 @@ onMounted(() => {
   min-height: 0;
 }
 
+.dashboard-view__footer {
+  min-height: 0;
+}
+
 .dashboard-view__activity {
   min-height: 0;
 }
 
-.activity-list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+/* ----- 滚动告警条 ----- */
+.activity-scroll {
+  overflow: hidden;
   height: 100%;
-  padding: 0;
-  margin: 0;
-  list-style: none;
 }
 
-.activity-list li {
-  display: grid;
-  grid-template-columns: auto 8px 1fr;
-  gap: 8px;
-  align-items: start;
-  min-width: 0;
-  padding: 12px;
-  background: rgb(11 36 62 / 72%);
-  border: 1px solid rgb(99 208 255 / 18%);
-  border-radius: 8px;
-}
-
-.activity-list__time {
-  font-size: 12px;
-  color: var(--cyan);
+.activity-scroll__track {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 100%;
+  animation: marquee 30s linear infinite;
   white-space: nowrap;
 }
 
-.activity-list__dot {
-  width: 8px;
-  height: 8px;
-  margin-top: 4px;
+.activity-scroll:hover .activity-scroll__track {
+  animation-play-state: paused;
+}
+
+.activity-tag {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+  background: rgb(11 36 62 / 72%);
+  border: 1px solid rgb(99 208 255 / 14%);
+  border-radius: 20px;
+}
+
+.activity-tag__dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 12px var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
 }
 
-.activity-list__message {
-  display: -webkit-box;
-  overflow: hidden;
+.activity-tag__time {
+  font-size: 12px;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-tag__message {
   font-size: 13px;
-  line-height: 1.45;
   color: #cfe9f7;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
 }
 
-.activity-list__item--success .activity-list__dot {
+.activity-tag--success .activity-tag__dot {
   background: var(--green);
-  box-shadow: 0 0 12px var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+.activity-tag--success .activity-tag__time { color: var(--green); }
+
+.activity-tag--warning .activity-tag__dot {
+  background: var(--yellow);
+  box-shadow: 0 0 10px var(--yellow);
+}
+.activity-tag--warning .activity-tag__time { color: var(--yellow); }
+
+.activity-tag--info .activity-tag__dot {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
 }
 
-.activity-list__item--warning .activity-list__dot {
-  background: var(--yellow);
-  box-shadow: 0 0 12px var(--yellow);
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .dashboard-view__state {

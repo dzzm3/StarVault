@@ -17,27 +17,54 @@ const chartRef = ref<HTMLDivElement | null>(null)
 let chart: echarts.ECharts | null = null
 let resizeObserver: ResizeObserver | null = null
 
+const pieColors = ['#45d9ff', '#56f0c0', '#f4c96b', '#ff8e72', '#8a7dff']
+
 function renderChart() {
   if (!chart) return
 
   chart.setOption({
-    color: ['#42d8ff', '#49f2b8', '#ffd166', '#ff8e72', '#8a7dff'],
-    tooltip: { trigger: 'item' },
+    color: pieColors,
+    tooltip: {
+      trigger: 'item',
+      borderColor: 'rgba(69, 217, 255, 0.4)',
+      backgroundColor: 'rgba(4, 17, 32, 0.94)',
+      textStyle: { color: '#eaf9ff', fontSize: 13 },
+      formatter: '{b}: {c} ({d}%)',
+    },
     legend: {
       orient: 'vertical',
       right: 0,
       top: 'middle',
-      textStyle: { color: '#89a7bf' },
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 14,
+      textStyle: { color: '#89a7bf', fontSize: 12 },
     },
     series: [
       {
         name: '分类占比',
         type: 'pie',
-        radius: ['42%', '68%'],
-        center: ['38%', '52%'],
+        radius: ['45%', '72%'],
+        center: ['36%', '50%'],
         avoidLabelOverlap: true,
-        label: { color: '#e8f7ff', formatter: '{b}\n{d}%' },
-        labelLine: { lineStyle: { color: '#5e7f99' } },
+        emphasis: {
+          scaleSize: 10,
+          label: { fontSize: 16, fontWeight: 'bold' },
+        },
+        itemStyle: {
+          borderColor: 'rgba(3, 11, 24, 0.8)',
+          borderWidth: 3,
+          shadowBlur: 16,
+          shadowColor: 'rgba(69, 217, 255, 0.3)',
+        },
+        label: {
+          color: '#cfe9f7',
+          fontSize: 11,
+          formatter: '{b}\n{d}%',
+        },
+        labelLine: {
+          lineStyle: { color: '#5e7f99' },
+        },
         data: props.data,
       },
     ],

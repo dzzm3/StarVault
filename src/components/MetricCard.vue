@@ -1,12 +1,16 @@
 <template>
   <article class="metric-card" :class="`metric-card--${metric.status}`">
+    <div class="metric-card__bg"></div>
     <span class="metric-card__seal"></span>
     <div class="metric-card__label">{{ metric.label }}</div>
     <div class="metric-card__value">
-      <span>{{ displayValue }}</span>
-      <small>{{ metric.unit }}</small>
+      <span class="metric-card__num">{{ displayValue }}</span>
+      <small class="metric-card__unit">{{ metric.unit }}</small>
     </div>
-    <div class="metric-card__trend">{{ formatTrend(metric.trend) }}</div>
+    <div class="metric-card__trend">
+      <span class="metric-card__arrow" :class="metric.trend >= 0 ? 'up' : 'down'"></span>
+      {{ formatTrend(metric.trend) }}
+    </div>
   </article>
 </template>
 
@@ -30,86 +34,131 @@ const displayValue = computed(() =>
 <style scoped>
 .metric-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-width: 0;
-  padding: 14px 16px;
+  padding: 16px 20px;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgb(69 217 255 / 12%), transparent 42%),
-    linear-gradient(180deg, rgb(255 255 255 / 7%), transparent),
-    rgb(6 25 48 / 82%);
-  border: 1px solid rgb(102 217 255 / 24%);
+    linear-gradient(135deg, rgb(69 217 255 / 8%), transparent 45%),
+    linear-gradient(225deg, rgb(244 201 107 / 3%), transparent 40%),
+    rgb(6 25 48 / 85%);
+  border: 1px solid rgb(102 217 255 / 22%);
   border-radius: 8px;
-  box-shadow: inset 0 0 22px rgb(47 117 255 / 10%);
+  box-shadow:
+    inset 0 0 30px rgb(47 117 255 / 8%),
+    0 0 20px rgb(69 217 255 / 4%);
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
+.metric-card:hover {
+  border-color: rgb(69 217 255 / 45%);
+  box-shadow:
+    inset 0 0 40px rgb(47 117 255 / 14%),
+    0 0 30px rgb(69 217 255 / 10%);
+}
+
+/* 背光装饰 */
+.metric-card__bg {
+  position: absolute;
+  top: -30%;
+  right: -20%;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0.08;
+  background: radial-gradient(circle, var(--cyan), transparent 70%);
+}
+
+/* 右上角菱形标记 */
 .metric-card__seal {
   position: absolute;
-  top: 12px;
-  right: 14px;
+  top: 14px;
+  right: 16px;
   width: 10px;
   height: 10px;
-  border: 1px solid var(--gold);
-  box-shadow: 0 0 12px rgb(244 201 107 / 48%);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 14px rgb(244 201 107 / 55%);
   transform: rotate(45deg);
 }
 
 .metric-card__label {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
   font-size: 13px;
+  letter-spacing: 0.5px;
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .metric-card__value {
+  position: relative;
+  z-index: 1;
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: baseline;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
-.metric-card__value span {
+.metric-card__num {
   overflow: hidden;
-  font-size: clamp(20px, 1.8vw, 34px);
+  font-size: clamp(22px, 2vw, 38px);
   font-weight: 800;
+  font-family: Inter, 'DIN', 'Arial', sans-serif;
   line-height: 1;
   color: #f2fbff;
   text-overflow: ellipsis;
-  text-shadow: 0 0 18px rgb(69 217 255 / 28%);
+  text-shadow: 0 0 20px rgb(69 217 255 / 32%);
   white-space: nowrap;
 }
 
-.metric-card__value small,
-.metric-card__trend {
-  font-size: 12px;
+.metric-card__unit {
+  font-size: 13px;
   color: var(--muted);
 }
 
 .metric-card__trend {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  align-items: center;
   margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
-.metric-card--good .metric-card__trend {
-  color: var(--green);
+.metric-card__arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
 }
 
-.metric-card--good {
-  border-color: rgb(86 240 192 / 32%);
+.metric-card__arrow.up {
+  border-bottom: 6px solid currentColor;
 }
 
-.metric-card--warning .metric-card__trend {
-  color: var(--yellow);
+.metric-card__arrow.down {
+  border-top: 6px solid currentColor;
 }
 
-.metric-card--warning {
-  border-color: rgb(244 201 107 / 38%);
-}
+/* ----- 状态着色 ----- */
+.metric-card--good { border-color: rgb(86 240 192 / 25%); }
+.metric-card--good .metric-card__trend { color: var(--green); }
+.metric-card--good .metric-card__bg { background: radial-gradient(circle, var(--green), transparent 70%); }
 
-.metric-card--danger .metric-card__trend {
-  color: var(--red);
-}
+.metric-card--warning { border-color: rgb(244 201 107 / 30%); }
+.metric-card--warning .metric-card__trend { color: var(--yellow); }
+.metric-card--warning .metric-card__bg { background: radial-gradient(circle, var(--yellow), transparent 70%); }
 
-.metric-card--danger {
-  border-color: rgb(255 107 122 / 38%);
-}
+.metric-card--danger { border-color: rgb(255 107 122 / 30%); }
+.metric-card--danger .metric-card__trend { color: var(--red); }
+.metric-card--danger .metric-card__bg { background: radial-gradient(circle, var(--red), transparent 70%); }
 </style>

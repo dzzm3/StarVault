@@ -3,6 +3,7 @@
     <header class="base-panel__header">
       <span class="base-panel__mark"></span>
       <h2>{{ title }}</h2>
+      <span class="base-panel__line"></span>
       <slot name="extra" />
     </header>
     <div class="base-panel__body">
@@ -20,94 +21,124 @@ defineProps<{
 <style scoped>
 .base-panel {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  padding: 14px;
+  padding: 14px 16px;
   overflow: hidden;
   background:
-    linear-gradient(135deg, rgb(69 217 255 / 13%), transparent 38%),
-    linear-gradient(180deg, rgb(244 201 107 / 5%), transparent 36%),
+    linear-gradient(135deg, rgb(69 217 255 / 8%), transparent 38%),
+    linear-gradient(225deg, rgb(244 201 107 / 4%), transparent 36%),
+    linear-gradient(180deg, rgb(47 117 255 / 4%), transparent 50%),
     var(--panel);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   box-shadow:
-    inset 0 0 28px rgb(47 117 255 / 10%),
-    0 0 24px rgb(69 217 255 / 6%);
+    inset 0 0 40px rgb(47 117 255 / 6%),
+    0 0 30px rgb(69 217 255 / 5%),
+    0 0 60px rgb(47 117 255 / 3%);
 }
 
-.base-panel > * {
-  position: relative;
-  z-index: 1;
-}
-
+/* 四角装饰 */
 .base-panel::before,
 .base-panel::after {
   position: absolute;
-  width: 34px;
-  height: 34px;
+  z-index: 0;
+  width: 20px;
+  height: 20px;
   content: '';
-  border-color: rgb(69 217 255 / 72%);
+  pointer-events: none;
+  border-color: rgb(69 217 255 / 60%);
 }
 
 .base-panel::before {
-  top: -1px;
-  left: -1px;
+  top: 0;
+  left: 0;
   border-top: 2px solid;
   border-left: 2px solid;
 }
 
 .base-panel::after {
-  right: -1px;
-  bottom: -1px;
+  right: 0;
+  bottom: 0;
   border-right: 2px solid;
   border-bottom: 2px solid;
 }
 
+/* 右上角小标记 */
 .base-panel__body::before {
   position: absolute;
-  right: -8px;
-  bottom: -14px;
-  width: 150px;
-  height: 52px;
-  pointer-events: none;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 12px;
+  height: 12px;
   content: '';
-  background:
-    linear-gradient(135deg, transparent 42%, rgb(244 201 107 / 12%) 43% 45%, transparent 46%),
-    linear-gradient(45deg, transparent 47%, rgb(69 217 255 / 10%) 48% 50%, transparent 51%);
-  opacity: 0.72;
+  pointer-events: none;
+  border-top: 1.5px solid rgb(69 217 255 / 35%);
+  border-right: 1.5px solid rgb(69 217 255 / 35%);
+}
+
+/* 左下角小标记 */
+.base-panel__body::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 12px;
+  height: 12px;
+  content: '';
+  pointer-events: none;
+  border-bottom: 1.5px solid rgb(244 201 107 / 35%);
+  border-left: 1.5px solid rgb(244 201 107 / 35%);
 }
 
 .base-panel__header {
+  position: relative;
+  z-index: 1;
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
-  height: 28px;
-  margin-bottom: 8px;
+  flex-shrink: 0;
+  height: 32px;
+  margin-bottom: 10px;
 }
 
+/* 标题左侧色块 */
 .base-panel__mark {
-  width: 8px;
-  height: 8px;
-  background: var(--gold);
-  box-shadow: 0 0 14px var(--gold);
-  transform: rotate(45deg);
+  flex-shrink: 0;
+  width: 4px;
+  height: 18px;
+  background: linear-gradient(180deg, var(--cyan), var(--blue));
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgb(69 217 255 / 60%);
+}
+
+/* 标题右侧装饰线 */
+.base-panel__line {
+  flex: 1;
+  height: 1px;
+  min-width: 20px;
+  background: linear-gradient(90deg, rgb(69 217 255 / 40%), transparent);
 }
 
 .base-panel h2 {
-  flex: 1;
+  flex-shrink: 0;
   margin: 0;
   overflow: hidden;
   font-size: 15px;
   font-weight: 700;
+  letter-spacing: 1px;
   color: var(--text);
   text-overflow: ellipsis;
   white-space: nowrap;
-  text-shadow: 0 0 14px rgb(69 217 255 / 26%);
+  text-shadow: 0 0 12px rgb(69 217 255 / 30%);
 }
 
 .base-panel__body {
   position: relative;
   z-index: 1;
-  height: calc(100% - 36px);
+  flex: 1;
   min-height: 0;
 }
 </style>
