@@ -57,7 +57,7 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/DaPengRuYi/StarVault.git
+git clone https://github.com/dzzm3/StarVault.git
 
 # 进入目录
 cd StarVault
