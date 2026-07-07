@@ -1,10 +1,49 @@
 <template>
   <div class="big-screen-layout">
-    <div class="big-screen-layout__canvas">
+    <div ref="canvasRef" class="big-screen-layout__canvas">
       <slot />
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+
+const DESIGN_W = 1920
+const DESIGN_H = 1080
+
+const canvasRef = ref<HTMLDivElement | null>(null)
+
+function scaleCanvas() {
+  const el = canvasRef.value
+  if (!el) return
+
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  const scale = Math.min(vw / DESIGN_W, vh / DESIGN_H)
+
+  el.style.width = `${DESIGN_W}px`
+  el.style.height = `${DESIGN_H}px`
+  el.style.transform = `scale(${scale})`
+}
+
+let timer: ReturnType<typeof setTimeout> | null = null
+
+function handleResize() {
+  if (timer) clearTimeout(timer)
+  timer = setTimeout(scaleCanvas, 60)
+}
+
+onMounted(() => {
+  scaleCanvas()
+  window.addEventListener('resize', handleResize)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', handleResize)
+  if (timer) clearTimeout(timer)
+})
+</script>
 
 <style scoped>
 .big-screen-layout {
@@ -12,23 +51,14 @@
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+  background: var(--bg);
 }
 
 .big-screen-layout__canvas {
-  position: relative;
-  z-index: 1;
-  width: min(100vw, calc(100vh * 16 / 9));
-  min-width: 1180px;
-  height: min(100vh, calc(100vw * 9 / 16));
-  min-height: 664px;
-  margin: 0 auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
   overflow: hidden;
-}
-
-@media (max-width: 1180px) {
-  .big-screen-layout__canvas {
-    width: 1180px;
-    height: 664px;
-  }
 }
 </style>
