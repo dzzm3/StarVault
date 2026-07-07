@@ -61,7 +61,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
 
 .screen-header h1 {
   margin: 0;
-  font-size: clamp(24px, 2.4vw, 44px);
+  font-size: clamp(32px, 3.2vw, 56px);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: 2px;
@@ -77,8 +77,8 @@ onBeforeUnmount(() => window.clearInterval(timer))
 }
 
 .screen-header p {
-  margin: 6px 0 0;
-  font-size: 13px;
+  margin: 8px 0 0;
+  font-size: 15px;
   letter-spacing: 1px;
   color: var(--muted);
 }
@@ -87,7 +87,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
   display: inline-flex;
   gap: 10px;
   align-items: center;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 

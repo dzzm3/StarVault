@@ -65,12 +65,12 @@ function renderChart() {
       data: props.data.map((item) => item.city),
       axisLine: { lineStyle: { color: '#31506a' } },
       axisTick: { show: false },
-      axisLabel: { color: '#89a7bf', fontSize: 11 },
+      axisLabel: { color: '#a8c5d8', fontSize: 13 },
     },
     yAxis: {
       type: 'value',
       splitLine: { lineStyle: { color: 'rgba(137, 167, 191, 0.12)', type: 'dashed' } },
-      axisLabel: { color: '#89a7bf', fontSize: 11 },
+      axisLabel: { color: '#a8c5d8', fontSize: 13 },
     },
     series: [
       {

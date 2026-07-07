@@ -35,17 +35,17 @@ function renderChart() {
       orient: 'vertical',
       right: 0,
       top: 'middle',
-      itemWidth: 10,
-      itemHeight: 10,
-      itemGap: 14,
-      textStyle: { color: '#89a7bf', fontSize: 12 },
+      itemWidth: 12,
+      itemHeight: 12,
+      itemGap: 16,
+      textStyle: { color: '#a8c5d8', fontSize: 14 },
     },
     series: [
       {
         name: '分类占比',
         type: 'pie',
-        radius: ['45%', '72%'],
-        center: ['36%', '50%'],
+        radius: ['40%', '68%'],
+        center: ['30%', '50%'],
         avoidLabelOverlap: true,
         emphasis: {
           scaleSize: 10,
@@ -59,7 +59,7 @@ function renderChart() {
         },
         label: {
           color: '#cfe9f7',
-          fontSize: 11,
+          fontSize: 13,
           formatter: '{b}\n{d}%',
         },
         labelLine: {

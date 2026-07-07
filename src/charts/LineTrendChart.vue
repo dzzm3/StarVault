@@ -35,9 +35,9 @@ function renderChart() {
     legend: {
       top: 0,
       right: 0,
-      textStyle: { color: '#89a7bf', fontSize: 12 },
-      itemWidth: 12,
-      itemHeight: 8,
+      textStyle: { color: '#a8c5d8', fontSize: 14 },
+      itemWidth: 14,
+      itemHeight: 9,
     },
     grid: { top: 40, right: 20, bottom: 20, left: 48 },
     xAxis: {
@@ -46,12 +46,12 @@ function renderChart() {
       data: props.data.map((item) => item.time),
       axisLine: { lineStyle: { color: '#31506a' } },
       axisTick: { show: false },
-      axisLabel: { color: '#89a7bf', fontSize: 11 },
+      axisLabel: { color: '#a8c5d8', fontSize: 12 },
     },
     yAxis: {
       type: 'value',
       splitLine: { lineStyle: { color: 'rgba(137, 167, 191, 0.12)', type: 'dashed' } },
-      axisLabel: { color: '#89a7bf', fontSize: 11 },
+      axisLabel: { color: '#a8c5d8', fontSize: 12 },
     },
     series: [
       {

@@ -88,7 +88,7 @@ const displayValue = computed(() =>
   position: relative;
   z-index: 1;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.5px;
   color: var(--muted);
   text-overflow: ellipsis;
@@ -106,7 +106,7 @@ const displayValue = computed(() =>
 
 .metric-card__num {
   overflow: hidden;
-  font-size: clamp(22px, 2vw, 38px);
+  font-size: clamp(28px, 2.6vw, 48px);
   font-weight: 800;
   font-family: Inter, 'DIN', 'Arial', sans-serif;
   line-height: 1;
@@ -117,7 +117,7 @@ const displayValue = computed(() =>
 }
 
 .metric-card__unit {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -128,7 +128,7 @@ const displayValue = computed(() =>
   gap: 4px;
   align-items: center;
   margin-top: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
 }

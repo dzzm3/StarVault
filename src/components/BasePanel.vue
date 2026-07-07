@@ -126,7 +126,7 @@ defineProps<{
   flex-shrink: 0;
   margin: 0;
   overflow: hidden;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--text);

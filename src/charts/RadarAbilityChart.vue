@@ -31,7 +31,7 @@ function renderChart() {
       radius: '62%',
       center: ['50%', '54%'],
       indicator: props.data.indicators,
-      axisName: { color: '#cfe9f7', fontSize: 11, borderRadius: 3, padding: [2, 4] },
+      axisName: { color: '#cfe9f7', fontSize: 13, borderRadius: 3, padding: [2, 4] },
       splitLine: {
         lineStyle: { color: 'rgba(137, 167, 191, 0.2)', width: 1 },
       },
