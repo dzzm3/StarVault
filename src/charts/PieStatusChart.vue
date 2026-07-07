@@ -44,8 +44,8 @@ function renderChart() {
       {
         name: '分类占比',
         type: 'pie',
-        radius: ['40%', '68%'],
-        center: ['30%', '50%'],
+        radius: ['36%', '64%'],
+        center: ['40%', '50%'],
         avoidLabelOverlap: true,
         emphasis: {
           scaleSize: 10,
